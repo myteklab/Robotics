@@ -107,6 +107,8 @@ var pythonPanel = new function() {
       });
       self.modified = true;
     }
+    // A reopened Python project lands here with Blocks already showing, and the lock was only drawn on a tab change
+    blocklyPanel.setDisable(true);
   };
 
   // Load Python code from blockly
