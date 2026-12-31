@@ -56,6 +56,12 @@ function menuDropDown($menuBtn, menuItems, options) {
 
   $menuBtn.append($dropDown);
 
+  // in a narrow window (a lesson open beside the app) the last menus ran off the right edge
+  let over = $dropDown[0].getBoundingClientRect().right - document.documentElement.clientWidth;
+  if (over > 0 && !options.parentIsAbsolute && options.align != 'right') {
+    $dropDown.css('left', $menuBtn[0].offsetLeft - Math.ceil(over));
+  }
+
   return $menuBtn;
 }
 
